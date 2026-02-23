@@ -1,4 +1,3 @@
-
 use embedded_hal::{delay::DelayNs, digital::OutputPin};
 
 pub struct Hd44780<RS, E, D4, D5, D6, D7> {
@@ -35,9 +34,9 @@ where
         let _ = self.rs.set_low();
         let _ = self.e.set_low();
 
-        delay.delay_ms(500);
+        delay.delay_ms(2);
 
-        // 8bit想定: 0x3 を3回（上位ニブル送信として実施）
+        // 8bit想定: 0x3 を3回
         self.write_nibble_raw(0x3, delay);
         delay.delay_ms(5);
 
@@ -64,6 +63,7 @@ where
         delay.delay_ms(2);
     }
 
+    /// カーソルをホームポジションに移動?
     pub fn home<D: DelayNs>(&mut self, delay: &mut D) {
         self.command(0x02, delay);
         delay.delay_ms(2);
@@ -138,6 +138,7 @@ where
         };
     }
 
+    /// 同期
     fn pulse_e<D: DelayNs>(&mut self, delay: &mut D) {
         let _ = self.e.set_low();
         delay.delay_us(1);

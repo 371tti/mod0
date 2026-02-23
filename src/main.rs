@@ -5,7 +5,8 @@
 #![no_main]
 
 pub mod display;
-pub mod hd44780;
+pub mod driver;
+pub mod graphics;
 
 use bsp::entry;
 use defmt::*;
@@ -20,7 +21,7 @@ use rp_pico::{self as bsp, hal::Timer};
 
 use bsp::hal::{clocks::init_clocks_and_plls, pac, sio::Sio, watchdog::Watchdog};
 
-use crate::{display::Display, hd44780::Hd44780};
+use crate::{display::Display, driver::hd44780::Hd44780};
 
 #[entry]
 fn main() -> ! {
@@ -66,14 +67,12 @@ fn main() -> ! {
 
     lcd.clear(&mut delay);
     let mut display = Display::new(lcd);
-    display.println("HELLO WORLD", &mut delay);
-
-    let mut buffer = [' ' as u8; 16];
-    let mut counter = 0u32;
+    display.println("Hello world!!", &mut delay);
     loop {
-        let s = i32_to_str(counter as i32, &mut buffer);
-        display.println(s, &mut delay);
-        counter += 1;
+        delay.delay_ms(1000);
+        display.println("*", &mut delay);
+        delay.delay_ms(1000);
+        display.println("", &mut delay);
     }
 }
 

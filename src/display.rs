@@ -1,4 +1,4 @@
-use crate::hd44780::Hd44780;
+use crate::driver::hd44780::Hd44780;
 use embedded_hal::delay::DelayNs;
 
 pub const LCD_WIDTH: usize = 16;
